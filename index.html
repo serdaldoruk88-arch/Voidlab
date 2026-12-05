@@ -1,0 +1,681 @@
+
+cat > index.html <<'EOF'
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08080d">
+<meta name="description" content="VOID LAB - Animasyon, macera ve dijital üretim evreni.">
+<title>VOID LAB | Official</title>
+
+<style>
+:root {
+  --bg:#08080d;
+  --panel:#12121c;
+  --purple:#9b30ff;
+  --silver:#c0c0c8;
+  --white:#f5f3fa;
+  --muted:#aaa7b7;
+}
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+}
+body {
+  background:var(--bg);
+  color:var(--white);
+  font-family:Arial,sans-serif;
+  line-height:1.6;
+}
+header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 8%;
+  background:#090910;
+  border-bottom:1px solid #292435;
+  position:sticky;
+  top:0;
+  z-index:20;
+}
+.logo {
+  font-size:25px;
+  font-weight:900;
+  letter-spacing:3px;
+}
+.logo span {color:var(--purple)}
+nav {
+  display:flex;
+  gap:22px;
+}
+nav a {
+  color:var(--silver);
+  text-decoration:none;
+  font-size:14px;
+}
+nav a:hover {color:var(--purple)}
+.menu {
+  display:none;
+  background:none;
+  border:0;
+  color:white;
+  font-size:26px;
+}
+.hero {
+  min-height:590px;
+  padding:100px 9%;
+  display:flex;
+  align-items:center;
+  background:
+    radial-gradient(ellipse at 80% 40%,#6824a655,transparent 50%),
+    linear-gradient(120deg,#08080d,#171020);
+}
+.hero-content {max-width:680px}
+.tag {
+  color:#c17cff;
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:4px;
+}
+h1 {
+  font-size:clamp(48px,10vw,88px);
+  line-height:1.05;
+  margin:20px 0;
+}
+h1 span,.section-title span {color:var(--purple)}
+.hero p {
+  color:var(--muted);
+  max-width:520px;
+  margin-bottom:28px;
+}
+.button {
+  display:inline-block;
+  padding:12px 23px;
+  background:var(--purple);
+  color:white;
+  text-decoration:none;
+  border-radius:6px;
+  font-weight:bold;
+  border:1px solid var(--purple);
+}
+.button:hover {
+  background:#7418c7;
+}
+section {
+  padding:85px 8%;
+  scroll-margin-top:75px;
+}
+.section-title {
+  font-size:35px;
+  margin:10px 0;
+}
+.description {
+  color:var(--muted);
+  margin-bottom:30px;
+}
+.cards {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+.card {
+  background:var(--panel);
+  padding:27px;
+  border:1px solid #30283b;
+  border-radius:12px;
+  transition:.25s;
+}
+.card:hover {
+  transform:translateY(-5px);
+  border-color:var(--purple);
+}
+.icon {
+  font-size:34px;
+  margin-bottom:12px;
+}
+.card h3 {margin-bottom:9px}
+.card p {
+  color:var(--muted);
+  font-size:14px;
+}
+.dark {background:#0e0d15}
+.banner {
+  padding:40px;
+  border:1px solid #59268a;
+  border-radius:15px;
+  background:linear-gradient(120deg,#21122e,#0d0d16);
+}
+.banner h2 {
+  font-size:32px;
+  margin:12px 0;
+}
+.banner p {
+  color:var(--muted);
+  margin-bottom:22px;
+}
+footer {
+  text-align:center;
+  padding:40px 8%;
+  border-top:1px solid #292435;
+  color:var(--muted);
+  font-size:13px;
+}
+footer .logo {margin-bottom:8px}
+@media(max-width:750px) {
+  header {padding:16px 6%}
+  .menu {display:block}
+  nav {
+    display:none;
+    position:absolute;
+    top:62px;
+    left:0;
+    width:100%;
+    background:#101019;
+    padding:20px;
+    flex-direction:column;
+  }
+  nav.active {display:flex}
+  .hero {min-height:490px;padding:75px 7%}
+  section {padding:65px 7%}
+  .cards {grid-template-columns:1fr}
+  .banner {padding:25px}
+}
+
+/* VOID LAB CINEMATIC WORLD */
+
+html {
+  background: #08050f;
+}
+
+body {
+  background: transparent;
+  overflow-x: hidden;
+}
+
+header, main, footer {
+  position: relative;
+  z-index: 2;
+}
+
+.world-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 80%, #54207855, transparent 55%),
+    radial-gradient(ellipse at 80% 25%, #6415a533, transparent 45%),
+    linear-gradient(180deg,#08050f,#10091a 65%,#08050f);
+}
+
+.world-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 100%,#9b30ff22,transparent 45%);
+  animation: worldGlow 5s ease-in-out infinite alternate;
+}
+
+.rock {
+  position: absolute;
+  bottom: -30px;
+  width: 38%;
+  height: 55%;
+  background: linear-gradient(135deg,#302039,#100d19 55%,#4c205c);
+  filter: drop-shadow(0 0 25px #8526b655);
+  clip-path: polygon(0 40%,20% 22%,36% 29%,52% 0,67% 24%,82% 13%,100% 38%,100% 100%,0 100%);
+}
+
+.rock.left {
+  left: -8%;
+  transform: rotate(4deg);
+}
+
+.rock.right {
+  right: -8%;
+  transform: scaleX(-1) rotate(4deg);
+}
+
+.rock-center {
+  position: absolute;
+  bottom: -100px;
+  left: 30%;
+  width: 40%;
+  height: 32%;
+  background: linear-gradient(160deg,#271333,#0b0810);
+  clip-path: polygon(0 40%,25% 0,50% 25%,75% 5%,100% 45%,100% 100%,0 100%);
+  opacity: .8;
+}
+
+.flame {
+  position: absolute;
+  bottom: 5%;
+  width: 55px;
+  height: 150px;
+  background: linear-gradient(to top,#9b30ff,#d58affaa,transparent);
+  border-radius: 80% 15% 65% 30%;
+  filter: blur(9px);
+  opacity: .65;
+  transform-origin: bottom;
+  animation: flameMove 1.8s ease-in-out infinite alternate;
+}
+
+.flame.f1 {left: 9%; animation-delay: -.4s}
+.flame.f2 {left: 23%; height: 95px; animation-delay: -.9s}
+.flame.f3 {right: 12%; height: 180px; animation-delay: -.2s}
+.flame.f4 {right: 28%; height: 110px; animation-delay: -1.1s}
+
+@keyframes flameMove {
+  from {transform: rotate(-9deg) scaleY(.8)}
+  to {transform: rotate(10deg) scaleY(1.2)}
+}
+
+@keyframes worldGlow {
+  from {opacity:.45}
+  to {opacity:1}
+}
+
+.hero {
+  background:
+    linear-gradient(90deg,#08050fdd,#10091a55),
+    radial-gradient(ellipse at 80% 50%,#8b2bd655,transparent 55%);
+}
+
+.dark {
+  background: rgba(9,7,16,.65);
+  backdrop-filter: blur(5px);
+}
+
+.card {
+  background: linear-gradient(145deg,#21172dce,#100d18ed);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 12px 35px #0005;
+}
+
+.card:hover {
+  box-shadow: 0 12px 40px #9b30ff33;
+}
+
+.price {
+  color: #d4a2ff;
+  font-size: 13px;
+  font-weight: bold;
+  margin: 15px 0;
+  letter-spacing: 1px;
+}
+
+.locked {
+  border-color: #6d35a0;
+}
+
+.locked .button {
+  background: #33233f;
+  border-color: #7540a2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flame, .world-bg::before {
+    animation: none;
+  }
+}
+
+
+/* VOID LAB CINEMATIC WORLD */
+
+html {
+  background: #08050f;
+}
+
+body {
+  background: transparent;
+  overflow-x: hidden;
+}
+
+header, main, footer {
+  position: relative;
+  z-index: 2;
+}
+
+.world-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 80%, #54207855, transparent 55%),
+    radial-gradient(ellipse at 80% 25%, #6415a533, transparent 45%),
+    linear-gradient(180deg,#08050f,#10091a 65%,#08050f);
+}
+
+.world-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 100%,#9b30ff22,transparent 45%);
+  animation: worldGlow 5s ease-in-out infinite alternate;
+}
+
+.rock {
+  position: absolute;
+  bottom: -30px;
+  width: 38%;
+  height: 55%;
+  background: linear-gradient(135deg,#302039,#100d19 55%,#4c205c);
+  filter: drop-shadow(0 0 25px #8526b655);
+  clip-path: polygon(0 40%,20% 22%,36% 29%,52% 0,67% 24%,82% 13%,100% 38%,100% 100%,0 100%);
+}
+
+.rock.left {
+  left: -8%;
+  transform: rotate(4deg);
+}
+
+.rock.right {
+  right: -8%;
+  transform: scaleX(-1) rotate(4deg);
+}
+
+.rock-center {
+  position: absolute;
+  bottom: -100px;
+  left: 30%;
+  width: 40%;
+  height: 32%;
+  background: linear-gradient(160deg,#271333,#0b0810);
+  clip-path: polygon(0 40%,25% 0,50% 25%,75% 5%,100% 45%,100% 100%,0 100%);
+  opacity: .8;
+}
+
+.flame {
+  position: absolute;
+  bottom: 5%;
+  width: 55px;
+  height: 150px;
+  background: linear-gradient(to top,#9b30ff,#d58affaa,transparent);
+  border-radius: 80% 15% 65% 30%;
+  filter: blur(9px);
+  opacity: .65;
+  transform-origin: bottom;
+  animation: flameMove 1.8s ease-in-out infinite alternate;
+}
+
+.flame.f1 {left: 9%; animation-delay: -.4s}
+.flame.f2 {left: 23%; height: 95px; animation-delay: -.9s}
+.flame.f3 {right: 12%; height: 180px; animation-delay: -.2s}
+.flame.f4 {right: 28%; height: 110px; animation-delay: -1.1s}
+
+@keyframes flameMove {
+  from {transform: rotate(-9deg) scaleY(.8)}
+  to {transform: rotate(10deg) scaleY(1.2)}
+}
+
+@keyframes worldGlow {
+  from {opacity:.45}
+  to {opacity:1}
+}
+
+.hero {
+  background:
+    linear-gradient(90deg,#08050fdd,#10091a55),
+    radial-gradient(ellipse at 80% 50%,#8b2bd655,transparent 55%);
+}
+
+.dark {
+  background: rgba(9,7,16,.65);
+  backdrop-filter: blur(5px);
+}
+
+.card {
+  background: linear-gradient(145deg,#21172dce,#100d18ed);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 12px 35px #0005;
+}
+
+.card:hover {
+  box-shadow: 0 12px 40px #9b30ff33;
+}
+
+.price {
+  color: #d4a2ff;
+  font-size: 13px;
+  font-weight: bold;
+  margin: 15px 0;
+  letter-spacing: 1px;
+}
+
+.locked {
+  border-color: #6d35a0;
+}
+
+.locked .button {
+  background: #33233f;
+  border-color: #7540a2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flame, .world-bg::before {
+    animation: none;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="world-bg" aria-hidden="true">
+  <div class="rock left"></div>
+  <div class="rock right"></div>
+  <div class="rock-center"></div>
+  <div class="flame f1"></div>
+  <div class="flame f2"></div>
+  <div class="flame f3"></div>
+  <div class="flame f4"></div>
+</div>
+
+
+<div class="world-bg" aria-hidden="true">
+  <div class="rock left"></div>
+  <div class="rock right"></div>
+  <div class="rock-center"></div>
+  <div class="flame f1"></div>
+  <div class="flame f2"></div>
+  <div class="flame f3"></div>
+  <div class="flame f4"></div>
+</div>
+
+<header>
+  <div class="logo">VOID <span>LAB</span></div>
+  <button class="menu" onclick="toggleMenu()">☰</button>
+  <nav id="nav">
+    <a href="#home" onclick="closeMenu()">Ana Sayfa</a>
+    <a href="#animation" onclick="closeMenu()">Animation</a>
+    <a href="#academy" onclick="closeMenu()">Academy</a>
+    <a href="#store" onclick="closeMenu()">Mağaza</a>
+    <a href="#community" onclick="closeMenu()">Topluluk</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="tag">ANIMATION • CREATIVITY • INNOVATION</div>
+    <h1>HAYAL ET.<br><span>ÜRET.</span> KEŞFET.</h1>
+    <p>Yeni dünyalar, özgün karakterler ve unutulmaz maceralar. VOID LAB evrenine hoş geldin.</p>
+    <a href="#animation" class="button">EVRENİ KEŞFET</a>
+  </div>
+</section>
+
+<section id="animation">
+  <div class="tag">OUR UNIVERSE</div>
+  <h2 class="section-title">VOID LAB <span>ANIMATION</span></h2>
+  <p class="description">Kendi karakterlerimiz, kendi hikâyelerimiz ve sınırsız maceralar.</p>
+  <div class="cards">
+    <div class="card">
+      <div class="icon">🎬</div>
+      <h3>Özgün Animasyonlar</h3>
+      <p>Karakterlerimizin maceralarını keşfet.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🌌</div>
+      <h3>Yeni Dünyalar</h3>
+      <p>Her bölümde yeni yerler ve sürprizler.</p>
+    </div>
+    <div class="card">
+      <div class="icon">😂</div>
+      <h3>Macera ve Komedi</h3>
+      <p>Beklenmedik olaylarla dolu bir evren.</p>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="dark" id="academy">
+  <div class="tag">VOID LAB DIGITAL ACADEMY</div>
+  <h2 class="section-title">KENDİ KANALINI <span>İNŞA ET.</span></h2>
+  <p class="description">
+    İçerik üretimini öğren. Stratejini geliştir.
+    Kendi dijital dünyanı oluştur.
+  </p>
+
+  <div class="cards">
+
+    <div class="card locked">
+      <div class="icon">🚀</div>
+      <h3>YouTube'a Sıfırdan Başlangıç</h3>
+      <p>Kanal kurulumu, içerik planı ve başlangıç stratejileri.</p>
+      <div class="price">ÜCRETLİ EĞİTİM · YAKINDA</div>
+      <a class="button" href="#store">İÇERİĞİ İNCELE</a>
+    </div>
+
+    <div class="card locked">
+      <div class="icon">📈</div>
+      <h3>Kanal Büyütme</h3>
+      <p>İzleyici kitlesi oluşturma, içerik analizi ve gelişim stratejileri.</p>
+      <div class="price">ÜCRETLİ EĞİTİM · YAKINDA</div>
+      <a class="button" href="#store">İÇERİĞİ İNCELE</a>
+    </div>
+
+    <div class="card locked">
+      <div class="icon">🧠</div>
+      <h3>YouTube Algoritması</h3>
+      <p>Öneriler, izleyici davranışları ve performans analizi.</p>
+      <div class="price">ÜCRETLİ EĞİTİM · YAKINDA</div>
+      <a class="button" href="#store">İÇERİĞİ İNCELE</a>
+    </div>
+
+    <div class="card locked">
+      <div class="icon">🎬</div>
+      <h3>Shorts Ustalığı</h3>
+      <p>İlk saniyeler, hikâye anlatımı ve kısa video kurgusu.</p>
+      <div class="price">ÜCRETLİ EĞİTİM · YAKINDA</div>
+      <a class="button" href="#store">İÇERİĞİ İNCELE</a>
+    </div>
+
+    <div class="card locked">
+      <div class="icon">🎨</div>
+      <h3>AI Animasyon Üretimi</h3>
+      <p>Karakter tasarımı, sahne üretimi ve animasyon iş akışı.</p>
+      <div class="price">ÜCRETLİ EĞİTİM · YAKINDA</div>
+      <a class="button" href="#store">İÇERİĞİ İNCELE</a>
+    </div>
+
+    <div class="card locked">
+      <div class="icon">💡</div>
+      <h3>İçerik Stratejisi</h3>
+      <p>Video fikirleri, yayın takvimi ve marka oluşturma.</p>
+      <div class="price">ÜCRETLİ EĞİTİM · YAKINDA</div>
+      <a class="button" href="#store">İÇERİĞİ İNCELE</a>
+    </div>
+
+  </div>
+</section>
+
+
+
+<section id="store">
+  <div class="tag">DIGITAL PRODUCTS</div>
+  <h2 class="section-title">VOID LAB <span>STORE</span></h2>
+  <p class="description">İçerik üreticileri için dijital kaynaklar.</p>
+  <div class="cards">
+    <div class="card">
+      <div class="icon">📘</div>
+      <h3>Başlangıç Rehberi</h3>
+      <p>AI içerik üretimine başlangıç kaynakları.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🎨</div>
+      <h3>Tasarım Paketleri</h3>
+      <p>Karakter ve video tasarım kaynakları.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🎥</div>
+      <h3>Video Eğitimleri</h3>
+      <p>Video üretimi ve düzenleme eğitimleri.</p>
+    </div>
+  </div>
+  <p class="description" style="margin-top:25px">Dijital ürünlerimiz hazırlanıyor.</p>
+</section>
+
+<section class="dark" id="community">
+  <div class="tag">JOIN OUR WORLD</div>
+  <h2 class="section-title">VOID LAB <span>COMMUNITY</span></h2>
+  <p class="description">Yeni videoları takip et ve topluluğumuza katıl.</p>
+  <div class="cards">
+    <div class="card">
+      <div class="icon">▶️</div>
+      <h3>YouTube</h3>
+      <p>Animasyonlarımızı izle.</p>
+      <a class="button" href="#" >Yakında</a>
+    </div>
+    <div class="card">
+      <div class="icon">💬</div>
+      <h3>Discord</h3>
+      <p>Topluluğumuzla buluş.</p>
+      <a class="button" href="#">Yakında</a>
+    </div>
+    <div class="card">
+      <div class="icon">📢</div>
+      <h3>Telegram</h3>
+      <p>Duyuruları takip et.</p>
+      <a class="button" href="#">Yakında</a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="banner">
+    <div class="tag">ABOUT VOID LAB</div>
+    <h2>Bir fikirle başlar.<br>Bir evrene dönüşür.</h2>
+    <p>VOID LAB; özgün animasyonlar, yaratıcı projeler ve dijital öğrenme deneyimleri oluşturmak için kurulan bağımsız bir yaratıcı markadır.</p>
+    <a href="#home" class="button">BAŞA DÖN</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="logo">VOID <span>LAB</span></div>
+  <p>HAYAL ET · ÜRET · KEŞFET</p>
+  <p style="margin-top:15px">© 2026 VOID LAB. Bağımsız bir yaratıcı proje.</p>
+</footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById("nav").classList.toggle("active");
+}
+function closeMenu() {
+  document.getElementById("nav").classList.remove("active");
+}
+</script>
+</body>
+</html>
+EOF
+
